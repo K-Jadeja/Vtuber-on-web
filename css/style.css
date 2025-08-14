@@ -1,0 +1,121 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    overflow: hidden;
+}
+
+#app {
+    display: flex;
+    height: 100vh;
+}
+
+#live2d-container {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+}
+
+#live2d-canvas {
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+}
+
+#controls {
+    width: 300px;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 20px;
+    overflow-y: auto;
+    backdrop-filter: blur(10px);
+}
+
+.control-group {
+    margin-bottom: 20px;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.control-group h4 {
+    margin-bottom: 10px;
+    color: #333;
+    border-bottom: 2px solid #667eea;
+    padding-bottom: 5px;
+}
+
+button {
+    background: #667eea;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    margin: 5px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+button:hover {
+    background: #764ba2;
+}
+
+button:active {
+    transform: translateY(1px);
+}
+
+input[type="range"] {
+    width: 100%;
+    margin: 10px 0;
+}
+
+textarea {
+    width: 100%;
+    height: 60px;
+    padding: 8px;
+    border-radius: 5px;
+    border: 1px solid #ddd;
+    resize: vertical;
+}
+
+input[type="file"] {
+    margin: 10px 0;
+    width: 100%;
+}
+
+#controls h3 {
+    color: #333;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+/* Loading Animation */
+.loading {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-size: 18px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    #app {
+        flex-direction: column;
+    }
+    
+    #controls {
+        width: 100%;
+        height: 200px;
+    }
+    
+    #live2d-container {
+        height: calc(100vh - 200px);
+    }
+}
